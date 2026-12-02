@@ -158,3 +158,6 @@ html[data-portfolio-design="flowpilot"] .hero .shot {border:1px solid color-mix(
   html[data-portfolio-design] :is(.hero,.pitch) h1 {font-size:clamp(1.9rem,6.9vw,3.25rem)!important}
 }
 @media (prefers-reduced-motion:reduce) {.rr-signal *{transition:none!important;animation:none!important}}
+
+/* Phones: the logo, nav, theme and EN/FA switches must fit in 360px without sideways scroll. */
+@media (max-width:420px){.top .wrap{gap:10px}.top nav{gap:10px}}
