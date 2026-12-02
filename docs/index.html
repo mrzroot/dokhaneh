@@ -67,9 +67,13 @@ h1 .two:after{content:"";position:absolute;inset:auto 0 .06em;height:.16em;backg
 .fine{margin-top:14px;font-size:14px;color:var(--mut)}
 /* map */
 .map{background:var(--card);border:1.5px solid var(--ink);border-radius:22px;box-shadow:10px 10px 0 var(--ink);overflow:hidden;direction:ltr}
-.mhead{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1.5px solid var(--ink);font:600 13px var(--mono);background:var(--paper2)}
+.mhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-bottom:1.5px solid var(--ink);font:600 13px var(--mono);background:var(--paper2)}
 .mhead b{color:var(--ink)}.mhead>span{margin-left:auto;color:var(--mut);font-weight:500}
-.toggle{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:700 12px var(--sans);color:var(--ink);padding:5px 10px 5px 6px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card)}
+.toggle{cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;font:700 12px var(--sans);color:var(--ink);padding:5px 10px 5px 6px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card)}
+.toggle:focus-visible{outline:2px solid var(--tq);outline-offset:3px}
+.map-actions{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-top:1px solid var(--line2)}
+.map-status{margin:0;padding:0 14px 10px;color:var(--mut);font-size:.85rem}
+.map-status span[lang=fa]{display:block;text-align:right;direction:rtl}
 .toggle i{width:28px;height:16px;border-radius:99px;background:#cfc3ad;position:relative;transition:.2s}
 .toggle i:after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:.2s}
 .toggle[aria-pressed=true] i{background:var(--terra)}.toggle[aria-pressed=true] i:after{left:14px}
@@ -83,7 +87,7 @@ svg.net{display:block;width:100%;height:auto}
 .net text{font:600 13px var(--mono);fill:var(--ink)}.net .sm{font:500 11px var(--mono);fill:var(--mut)}
 .net .st{font:700 11px var(--mono)}.net .st.ok{fill:var(--ok)}.net .st.bad{fill:var(--terra)}
 .net .pk{fill:var(--gold)}
-.mterm{background:#141d42;color:#dfe3ff;font:12.5px/1.6 var(--mono);padding:14px 16px;height:178px;overflow:hidden;text-align:left}
+.mterm{background:#141d42;color:#dfe3ff;font:12.5px/1.6 var(--mono);padding:14px 16px;height:178px;overflow:auto;text-align:left}
 .mterm p{margin:0;white-space:pre-wrap;word-break:break-all}.mterm .y{color:var(--gold2)}.mterm .g{color:#7ff0c1}.mterm .r{color:#ff9b85}.mterm .d{color:#8c93c2}
 /* sections */
 section{padding:96px 0}
@@ -234,13 +238,18 @@ html[data-theme=dark] .girih{filter:saturate(1.2)}
       <path id="l3" class="lnk on" d="M110 150 C 200 150, 220 268, 330 268"/>
       <g class="node"><rect x="20" y="118" width="96" height="64" rx="12"/><text x="68" y="146" text-anchor="middle">release</text><text class="sm" x="68" y="164" text-anchor="middle">v1.2.0 · sig</text></g>
       <g class="node g" id="n0"><rect x="330" y="38" width="210" height="44" rx="10"/><text x="344" y="58">github</text><text class="sm" x="344" y="74">global</text><text class="st ok" id="s0" x="528" y="66" text-anchor="end">● UP</text></g>
-      <g class="node d" id="n1"><rect x="330" y="108" width="210" height="44" rx="10"/><text x="344" y="128">arvan</text><text class="sm" x="344" y="144">s3.ir-thr-at1 · domestic</text><text class="st ok" x="528" y="136" text-anchor="end">● UP</text></g>
+      <g class="node d" id="n1"><rect x="330" y="108" width="210" height="44" rx="10"/><text x="344" y="128">arvan</text><text class="sm" x="344" y="144">s3.ir-thr-at1 · domestic</text><text class="st ok" id="s1" x="528" y="136" text-anchor="end">● UP</text></g>
       <g class="node d" id="n2"><rect x="330" y="178" width="210" height="44" rx="10"/><text x="344" y="198">liara</text><text class="sm" x="344" y="214">storage.c2 · domestic</text><text class="st ok" x="528" y="206" text-anchor="end">● UP</text></g>
       <g class="node d" id="n3"><rect x="330" y="246" width="210" height="44" rx="10"/><text x="344" y="266">gitea</text><text class="sm" x="344" y="282">git.example.ir · domestic</text><text class="st ok" x="528" y="274" text-anchor="end">● UP</text></g>
       <g id="pk"></g>
     </svg>
-    <div class="mterm" id="term"></div>
-    <p class="mx-sim" style="margin:12px 14px 14px"><span lang="en">Simulation: flip “national-only internet” to see how users fall back to the mirrors. Version and hosts are examples.</span><span lang="fa" dir="rtl">شبیه‌سازی: «اینترنت ملی» را روشن کنید تا ببینید کاربران چطور به آینه‌ها می‌روند. نسخه و میزبان‌ها نمونه‌اند.</span></p>
+    <div class="mterm" id="term" tabindex="0" role="region" aria-label="Example terminal output"></div>
+    <div class="map-actions">
+      <button class="toggle" id="integrity" type="button" aria-pressed="false" aria-controls="term map-status"><i aria-hidden="true"></i><span lang="en">Changed manifest</span><span lang="fa">مانیفست تغییریافته</span></button>
+      <button class="toggle" id="replay-map" type="button"><span lang="en">Replay</span><span lang="fa">پخش دوباره</span></button>
+    </div>
+    <p class="map-status" id="map-status" role="status"><span lang="en"></span><span lang="fa"></span></p>
+    <p class="mx-sim" style="margin:12px 14px 14px"><span lang="en">Simulated output. Enable national-only internet to test mirror fallback, or change the manifest to see signature verification.</span><span lang="fa" dir="rtl">خروجی شبیه‌سازی‌شده است. برای آزمایش آینه‌ها اینترنت ملی را روشن کنید یا برای دیدن بررسی امضا، مانیفست را تغییر دهید.</span></p>
   </div>
 </div></div>
 
@@ -385,16 +394,39 @@ dokhaneh status  --version 1.2.0</pre>
     if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.classList.add('ok');setTimeout(function(){b.classList.remove('ok')},1300)})})});
 
   /* ---- animated diagram ---- */
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cut=false,term=$('#term'),pk=$('#pk'),NS='http://www.w3.org/2000/svg';
-  function line(h){var p=document.createElement('p');p.innerHTML=h;term.appendChild(p);while(term.children.length>9)term.removeChild(term.firstChild)}
-  function packet(i){if(reduce)return;var path=document.getElementById('l'+i);if(i===0&&cut)return;var c=document.createElementNS(NS,'circle');c.setAttribute('r','5');c.setAttribute('class','pk');pk.appendChild(c);
-    var L=path.getTotalLength(),t0=null;(function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1100),pt=path.getPointAtLength(L*k);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);if(k<1)requestAnimationFrame(f);else pk.removeChild(c)})(performance.now())}
+  var motion=matchMedia('(prefers-reduced-motion: reduce)');
+  var cut=false,changed=false,term=$('#term'),pk=$('#pk'),NS='http://www.w3.org/2000/svg';
+  function line(h){var p=document.createElement('p');p.innerHTML=h;term.appendChild(p)}
+  function packet(i){
+    if(motion.matches || document.hidden || (i===0 && cut))return;
+    var path=document.getElementById('l'+i),bounds=path.ownerSVGElement.getBoundingClientRect();
+    if(bounds.bottom<0 || bounds.top>innerHeight)return;
+    var c=document.createElementNS(NS,'circle');c.setAttribute('r','5');c.setAttribute('class','pk');pk.appendChild(c);
+    var length=path.getTotalLength(),start=performance.now();
+    function advance(now){
+      if(!c.isConnected)return;
+      if(document.hidden || motion.matches){c.remove();return}
+      var ratio=Math.min(1,(now-start)/1100),point=path.getPointAtLength(length*ratio);
+      c.setAttribute('cx',point.x);c.setAttribute('cy',point.y);
+      if(ratio<1)requestAnimationFrame(advance);else c.remove();
+    }
+    requestAnimationFrame(advance);
+  }
   function setCut(v){cut=v;$('#cut').setAttribute('aria-pressed',String(v));var l0=$('#l0'),n0=$('#n0'),s0=$('#s0');
     l0.setAttribute('class','lnk '+(v?'cut':'on'));n0.setAttribute('class','node g'+(v?' down':''));s0.textContent=v?'✖ DOWN':'● UP';s0.setAttribute('class','st '+(v?'bad':'ok'));run()}
   $('#cut').addEventListener('click',function(){setCut(!cut)});
+  $('#integrity').addEventListener('click',function(){
+    changed=!changed;this.setAttribute('aria-pressed',String(changed));
+    $('#s1').textContent=changed?'✖ SIGNATURE':'● UP';
+    $('#s1').setAttribute('class','st '+(changed?'bad':'ok'));
+    run();
+  });
+  $('#replay-map').addEventListener('click',run);
   var timer=null;
-  function run(){clearTimeout(timer);term.innerHTML='';var S=cut?[
+  var status=$('#map-status');
+  function run(){
+    clearTimeout(timer);term.replaceChildren();pk.replaceChildren();
+    var S=cut?[
     '<span class="d">$</span> curl -fsSL https://myapp-releases.s3…/install.sh | sh',
     '<span class="y">→</span> github  manifest.json  <span class="r">✖ timeout after 10s</span>',
     '<span class="y">→</span> arvan   manifest.json  <span class="g">200 · 41ms</span>',
@@ -408,9 +440,34 @@ dokhaneh status  --version 1.2.0</pre>
     '  arvan   releases/1.2.0/        <span class="g">✓ uploaded</span>',
     '  liara   releases/1.2.0/        <span class="g">✓ uploaded</span>',
     '  gitea   release + mirror push  <span class="g">✓ uploaded</span>',
-    '<span class="g">✓ 4/4 targets · try the national-only switch ↑</span>'];
-    var i=0;(function n(){if(i>=S.length){timer=setTimeout(run,5200);return}line(S[i]);
-      if(!cut&&i>=2&&i<=5)packet(i-2);if(cut&&i===2)[1,2,3].forEach(packet);i++;timer=setTimeout(n,reduce?50:620)})()}
+    '<span class="g">✓ 4/4 targets</span>'];
+    var conclusion=cut?['Verified on the domestic mirror.','نسخه روی آینهٔ داخلی تأیید شد.']:['One signed release reached four targets.','یک نسخهٔ امضاشده به چهار مقصد رسید.'];
+    if(changed){
+      S=[
+        '<span class="d">$</span> dokhaneh verify --version 1.2.0',
+        cut?'  github  <span class="r">✖ unreachable</span>':'  github  <span class="g">✓ signature valid</span>',
+        '  arvan   <span class="g">manifest received</span>',
+        '  arvan   <span class="r">✖ invalid Ed25519 signature</span>',
+        '  liara   <span class="g">✓ signature valid</span>',
+        '  gitea   <span class="g">✓ signature valid</span>',
+        '<span class="r">✖ verification failed · the changed manifest was rejected</span>'
+      ];
+      conclusion=['The changed manifest failed verification.','مانیفست تغییریافته تأیید نشد.'];
+    }
+    status.children[0].textContent='Running the simulation…';status.children[1].textContent='در حال اجرای شبیه‌سازی…';
+    function finish(){status.children[0].textContent=conclusion[0];status.children[1].textContent=conclusion[1]}
+    if(motion.matches || document.hidden){S.forEach(line);finish();return}
+    var i=0;
+    (function next(){
+      line(S[i]);
+      if(!changed && !cut && i>=2 && i<=5)packet(i-2);
+      if(cut && i===2)[1,2,3].forEach(packet);
+      i++;
+      if(document.hidden){S.slice(i).forEach(line);finish()}
+      else if(i<S.length)timer=setTimeout(next,620);
+      else finish();
+    })();
+  }
   run();
 })();
 </script>
