@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.svg" alt="dokhaneh (دوخانه): one release, two homes" width="100%">
+<a href="https://mrzroot.github.io/dokhaneh/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/mrz-banner-dark.svg"><img src=".github/assets/mrz-banner-light.svg" alt="dokhaneh (دوخانه): one release, two homes" width="100%"></picture></a>
 
 # Dokhaneh · دوخانه
 
